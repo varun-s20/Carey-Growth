@@ -1,0 +1,40 @@
+ad_id,brand,platform,ad,spend,impressions,link_clicks,purchases,revenue,thumbnail
+ad01,PhoneLock Pro,Meta,V12 video | 2-pack $29.99,713.01,4939,80,11,358.89,/_blob/e0f56844d7b20f082f5d5008f27d357f
+ad02,PhoneLock Pro,Meta,V12d video | 2-pack $29.99,319.63,2349,72,13,400.67,/_blob/e781fb0350f36a347bb550a9d22213d6
+ad03,PhoneLock Pro,Meta,V12c video | 2-pack $29.99,82.71,735,16,1,39.99,
+ad04,PhoneLock Pro,Meta,14 Price card | 2-pack $29.99 (A),76.32,573,22,0,0,
+ad05,PhoneLock Pro,Meta,14 Price card | 2-pack $29.99 (B),62.67,517,17,0,0,
+ad06,PhoneLock Pro,Meta,V04 video | 2-pack $29.99,55.79,319,12,0,0,
+ad07,PhoneLock Pro,Meta,16 Steel cable and carabiner | 2-pack $29.99 (A),51.21,465,21,3,90.97,/_blob/71035c733c82844fdc0f862a540d26b9
+ad08,PhoneLock Pro,Meta,16 Steel cable and carabiner | 2-pack $29.99 (B),42.93,377,10,0,0,
+ad09,PhoneLock Pro,Meta,V12 feed 4x5 | 2-pack $29.99,20.09,106,3,0,0,
+ad10,PhoneLock Pro,Meta,V11 video | 2-pack $29.99,17.99,161,1,0,0,
+ad11,PhoneLock Pro,Meta,V02 video | 2-pack $29.99,11.16,70,0,0,0,
+ad12,PhoneLock Pro,Meta,V08b video hook B | 2-pack $29.99,10.71,88,2,0,0,
+ad13,PhoneLock Pro,Meta,V03 video | 2-pack $29.99,9.46,85,2,0,0,
+ad14,Essential Cooler,Meta,EC BF - Peptides - Static C4 dedicated,1915.3,23882,741,10,1680.0,/_blob/e911cf2690d6e73b8154ef0f4ed141b4
+ad15,Essential Cooler,Meta,EC BF RT - Restock reel whisper v2,138.67,790,23,0,0,
+ad16,Essential Cooler,Meta,EC BF - Peptides - Static C5 temperature,124.79,1393,40,0,0,
+ad17,Essential Cooler,Meta,EC BF - Peptides - Static C2 lock,84.73,754,22,1,169.0,/_blob/d6af54229213f0342edd7b04aebb2f88
+ad18,Essential Cooler,Meta,EC BF - Skincare - Restock reel whisper v2,52.95,333,10,1,169.0,/_blob/2076b9ea597755b60203cdb1a6cc2373
+ad19,Essential Cooler,Meta,EC BF RT - Static C4 dedicated,32.92,249,9,0,0,
+ad20,Essential Cooler,Meta,EC BF - Skincare - Restock reel sell voice v2,26.92,165,3,0,0,
+ad21,Essential Cooler,Meta,EC BF RT - Static C1 price,24.99,178,1,0,0,
+ad22,Essential Cooler,Meta,EC BF - Peptides - Static C4c vials,14.44,132,4,0,0,
+ad23,Essential Cooler,Meta,EC BF - Peptides - Static C4b supplements,12.86,89,2,0,0,
+ad24,Essential Cooler,Meta,EC BF - Skincare - Strategy video v29,6.36,48,1,0,0,
+ad25,Essential Cooler,Meta,EC BF - Skincare - Static C8 vanity black,5.72,49,0,0,0,
+ad26,Essential Cooler,Meta,EC BF - Skincare - Static C6 routine,1.79,35,0,0,0,
+ad27,Galley Stone,Meta,GS_BF_Towel_Static_DampTowel_v1,321.89,1749,64,5,319.92,/_blob/a0d80a80a9dc67e9434910b190f254c7
+ad28,Galley Stone,Meta,GS_BF_Towel_Video_OverheadEnding_19s_vB,229.99,1420,26,0,0,
+ad29,Galley Stone,Meta,GS_BF_Offer_Static_ThreeSet4499_v2,198.11,1014,18,1,44.99,
+ad30,Galley Stone,Meta,GS_BF_Offer_Notes_OneSet2999_v1,182.55,1132,34,3,129.97,/_blob/0e2849042f5e341230cc315fd434a80c
+ad31,Galley Stone,Meta,GS_BF_Towel_Video_CounterAngles_18s_vA,106.02,638,8,0,0,
+ad32,Galley Stone,Meta,GS_BF_Offer_Static_OneSet2999_v2,75.96,434,9,0,0,
+ad33,Galley Stone,Meta,GS_BF_Gift_Static_DontGetMe_v1,51.71,472,17,1,29.99,
+ad34,Galley Stone,Meta,GS_BF_Demo_Video_Cinematic_20s_v1,14.12,65,0,0,0,
+ad35,Galley Stone,Meta,GS_BF_Gift_Static_WhiteElephantUnder30_v1,5.73,54,1,0,0,
+ad36,Galley Stone,Meta,GS_BF_Offer_Notes_FourSet4999_v1,2.46,26,1,0,0,
+ad37,Galley Stone,Meta,GS_BF_Offer_Video_Voiceover_22s_v1,2.31,12,0,0,0,
+ad38,Galley Stone,Meta,GS_BF_Rack_Video_Puddle_15s_v1,2.23,19,1,0,0,
+ad39,Galley Stone,Meta,GS_BF_Stack_Static_Drawer_v1,1.7,10,0,0,0,
