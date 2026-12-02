@@ -9,4 +9,5 @@ at about 5:30 PM IST, writes the CSV files in `source-data/`, then rebuilds the 
 
     python3 tools/build.py source-data source-data/thumbs .
 
-and pushes the result to `main`. GitHub Pages serves `main` as the website.
+and pushes the result to `main` and to `gh-pages`. GitHub Pages serves the `gh-pages` branch as the website:
+https://varun-s20.github.io/Carey-Growth/
