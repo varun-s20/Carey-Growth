@@ -15,7 +15,7 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
-.cms{max-width:1240px;margin:0 auto}
+.cms{max-width:1240px;margin:0 auto;min-width:0;width:100%}
 .top{display:flex;align-items:center;gap:16px;padding:14px 24px;flex-wrap:wrap;justify-content:space-between}
 .logo{display:flex;align-items:center;gap:10px;white-space:nowrap}
 .mark{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--g);color:#f4f1ea;font-weight:700;font-size:13px;letter-spacing:.03em}
@@ -111,7 +111,7 @@ svg text{fill:var(--mut);font-size:11.5px;font-family:var(--sans)}
 .mx dt{font-size:10.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.03em}
 .mx dd{margin:0;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
 .ctl{display:flex;gap:8px;align-items:center;font-size:13.5px;color:var(--mut);flex-wrap:wrap}
-dialog{border:0;border-radius:18px;padding:0;max-width:min(860px,94vw);width:100%;background:var(--card);color:var(--ink);box-shadow:0 30px 80px #0006}
+dialog{border:0;border-radius:18px;padding:0;max-width:min(900px,94vw);max-height:92vh;overflow:auto;width:100%;background:var(--card);color:var(--ink);box-shadow:0 30px 80px #0006}
 dialog::backdrop{background:#15201acc}
 .lb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .lb .im{background:#e9e4d8;display:grid;place-items:center;min-height:300px}
@@ -129,6 +129,80 @@ summary{cursor:pointer;font-weight:600}
 .foot{font-size:13px;color:var(--mut);line-height:1.55;margin:0}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#f4f1ea;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
 .toast.on{opacity:1}
+
+.shell{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1500px;margin:0 auto}
+.side{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--line);padding:16px 14px;display:flex;flex-direction:column;gap:14px;background:var(--bg);z-index:30}
+.side .logo{padding:2px 4px 6px}
+.jump{position:relative}
+.jump input{width:100%;font:inherit;font-size:14px;padding:9px 12px 9px 34px;border-radius:12px;border:1px solid #cfc8b8;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%235f6b64' stroke-width='1.6'%3E%3Ccircle cx='6' cy='6' r='4.5'/%3E%3Cpath d='M9.5 9.5L13 13'/%3E%3C/svg%3E") no-repeat 12px center;color:var(--ink)}
+.jump kbd{position:absolute;right:9px;top:8px;font:11px var(--sans);color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:1px 5px;background:#fff}
+.jres{position:absolute;left:0;right:0;top:44px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px #15201a22;max-height:320px;overflow:auto;display:none;z-index:5}
+.jres button{all:unset;box-sizing:border-box;display:block;width:100%;padding:9px 12px;font-size:13.5px;cursor:pointer;border-bottom:1px solid #efeadf}
+.jres button small{display:block;color:var(--mut);font-size:11.5px}
+.jres button:hover,.jres button.on{background:#f2f6f2}
+.navh{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding:0 8px;margin-top:4px}
+.snav{display:grid;gap:2px}
+.snav a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:14px}
+.snav a:hover{background:#ebe6da}
+.snav a.on{background:var(--g);color:#f4f1ea}
+.snav a b{font-size:11.5px;font-weight:600;background:#e9e4d8;color:var(--ink);border-radius:999px;padding:1px 8px}
+.snav a b.warn{background:#f5ead4;color:var(--warn)}
+.snav a.on b{background:#ffffff33;color:#fff}
+.sfoot{margin-top:auto;font-size:12px;color:var(--mut);border-top:1px solid var(--line);padding:12px 6px 0;line-height:1.5}
+.menu{display:none;font:inherit;font-size:14px;border:1px solid #cfc8b8;background:var(--card);border-radius:999px;padding:6px 12px;cursor:pointer}
+.scrim{display:none}
+.bcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.bc{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.bc .hd{display:grid;grid-template-columns:1fr 112px;gap:10px;padding:16px 16px 14px;position:relative}
+.bc .hd .bg{position:absolute;inset:0;opacity:.09}
+.bc .hd>*{position:relative}
+.bc .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px;margin-bottom:10px}
+.bc .bn{font-size:19px;font-weight:600;letter-spacing:-.02em}
+.bc .site{font-size:12.5px;color:var(--mut);text-decoration:none;display:inline-block;margin:2px 0 8px}
+.bc .site:hover{text-decoration:underline}
+.bc .bhero{width:112px;height:112px;border-radius:12px;object-fit:cover;object-position:top;background:#e9e4d8}
+.bc .grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.bc .grid div{padding:11px 14px;border-bottom:1px solid #efeadf;border-right:1px solid #efeadf}
+.bc .grid div:nth-child(3n){border-right:0}
+.bc .grid b{display:block;font-size:17px;font-variant-numeric:tabular-nums;font-weight:600;letter-spacing:-.01em}
+.bc .grid span{font-size:11.5px;color:var(--mut)}
+.bc .mini{padding:10px 14px 0;height:92px}
+.bc .facts{list-style:none;margin:0;padding:8px 16px 4px;display:grid;gap:6px;font-size:13px;color:#3c4842}
+.bc .facts li{display:flex;gap:8px;align-items:baseline}
+.bc .facts li i{font-style:normal;color:var(--mut);width:16px;flex:none;text-align:center}
+.links{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 16px}
+.links a{font-size:12.5px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;background:#fff}
+.links a:hover{border-color:var(--g)}
+.filt{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;font-size:13px;color:var(--mut)}
+.vd{position:absolute;bottom:10px;left:10px;border-radius:999px;font-size:11.5px;padding:3px 9px;font-weight:700;color:#fff}
+.v-scale{background:#2f7d55}.v-keep{background:#3f7f68}.v-watch{background:#a8741a}.v-fix{background:#b4472f}.v-early{background:#7d8781}.v-off{background:#5f6b64}
+.stt{font-size:11.5px;color:var(--mut);display:inline-flex;align-items:center;gap:5px}
+.stt i{width:7px;height:7px;border-radius:50%;background:#b9b2a3}.stt.live i{background:#3fae6f}
+.mx.four{grid-template-columns:repeat(4,1fr)}
+.lb .vbox{border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.5;color:#fff}
+.lb .vbox b{display:block;font-size:15px;margin-bottom:2px}
+.lb h4{margin:4px 0 0;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);font-weight:600}
+.lb table{font-size:13px}.lb td,.lb th{padding:6px 8px}
+.hint{font-size:11px;color:var(--mut);display:block}
+.hint.good{color:var(--ok)}.hint.bad{color:var(--bad)}.hint.warn{color:var(--warn)}
+.ops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.op{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:10px}
+.op .big{font-size:28px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.bar2{height:8px;border-radius:99px;background:#ece7dc;overflow:hidden;min-width:60px}
+.bar2 span{display:block;height:100%;border-radius:99px;background:var(--g)}
+.lp{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.lp .panel h3{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.lp .panel h3 i{width:10px;height:10px;border-radius:50%}
+.lp .links{padding:0}
+@media (max-width:1000px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .side{position:fixed;left:0;top:0;bottom:0;width:280px;transform:translateX(-105%);transition:transform .2s;box-shadow:0 0 40px #0003}
+  body.nav-open .side{transform:none}
+  body.nav-open .scrim{display:block;position:fixed;inset:0;background:#15201a66;z-index:25}
+  .menu{display:inline-block}
+  .ops{grid-template-columns:1fr}
+}
+@media (max-width:640px){.bcards{grid-template-columns:1fr}.bc .hd{grid-template-columns:1fr 84px}.bc .bhero{width:84px;height:84px}.mx.four{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:980px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.charts{grid-template-columns:1fr}}
 @media (max-width:640px){
   body{font-size:14px}
@@ -162,9 +236,18 @@ summary{cursor:pointer;font-weight:600}
 </style>
 </head>
 <body>
+<div class="shell">
+<aside class="side" id="side" aria-label="Navigation">
+  <div class="logo"><span class="mark">CG</span><b>Carey Growth</b></div>
+  <div class="jump"><input id="jump" type="search" placeholder="Search or jump to..." autocomplete="off" aria-label="Search sections and ads"><kbd>Ctrl K</kbd><div class="jres" id="jres"></div></div>
+  <div class="navh">Console</div>
+  <nav class="snav" id="snav"></nav>
+  <div class="sfoot" id="sfoot"></div>
+</aside>
+<div class="scrim" id="scrim"></div>
 <div class="cms">
   <header class="top">
-    <div class="logo"><span class="mark">CG</span><b>Carey Growth</b><span>Performance Console</span></div>
+    <div class="logo"><button class="menu" id="menu" type="button" aria-label="Open navigation">Menu</button><span class="mark">CG</span><b>Carey Growth</b><span>Performance Console</span></div>
     <span class="sync"><span class="dot"></span><span id="sync"></span></span>
   </header>
 
@@ -182,7 +265,7 @@ summary{cursor:pointer;font-weight:600}
   </div>
 
   <main class="body">
-    <section id="kpis-sec" aria-label="Key numbers">
+    <section id="overview" aria-label="Key numbers">
       <div class="kpis" id="kpis"></div>
     </section>
 
@@ -197,6 +280,12 @@ summary{cursor:pointer;font-weight:600}
         <button class="btn" id="copy" type="button">Copy for Slack</button>
       </div>
       <div class="panel twrap"><table id="dtable"></table></div>
+    </section>
+
+
+    <section id="brands">
+      <div class="sh"><div><h2>Brands</h2><p class="sub" id="brands-sub">Each store for the range you picked.</p></div></div>
+      <div class="bcards" id="bcards"></div>
     </section>
 
     <section id="trends">
@@ -214,13 +303,39 @@ summary{cursor:pointer;font-weight:600}
       <div class="panel twrap"><table id="ctable"></table></div>
     </section>
 
-    <section id="ads">
+    <section id="creatives">
       <div class="sh">
-        <div><h2>The ads</h2><p class="sub">Every Meta ad that spent money in this range. The badge in the top corner is ROAS (sales Meta credits to the ad for each $1 spent). Tap an ad to see it larger with all its numbers.</p></div>
-        <div class="ctl">Sort by <div class="seg" id="adsort"></div></div>
-      </div>
+        <div><h2>The ads</h2><p class="sub">Every Meta ad that spent money in this range. The corner badge is ROAS (sales Meta credits to the ad for each $1 spent) and the bottom badge is our verdict. Tap an ad for its full report: creative health, how it did in every date range, and what to do next.</p></div>
+        </div>
+      <div class="filt"><div class="seg" id="adfmt"></div><div class="seg" id="adlive"></div><span>Sort</span><div class="seg" id="adsort"></div></div>
       <div class="ads" id="adgrid"></div>
       <p class="foot" id="adnote" style="margin-top:10px"></p>
+    </section>
+
+
+    <section id="products">
+      <div class="sh"><div><h2>Products and stock</h2><p class="sub">What sells, what is left, and how many days the stock lasts at the last 14 days' pace. Shopify only.</p></div></div>
+      <div class="panel twrap"><table id="ptable"></table></div>
+    </section>
+
+    <section id="orders">
+      <div class="sh"><div><h2>Orders and shipping</h2><p class="sub">Shopify orders waiting to ship, the oldest one still open, and the latest order, as of the last update.</p></div></div>
+      <div class="ops" id="opcards"></div>
+    </section>
+
+    <section id="traffic">
+      <div class="sh"><div><h2>Traffic</h2><p class="sub">Where store visits came from since Nov 15 and how many turned into orders. Shopify only.</p></div></div>
+      <div class="panel twrap"><table id="ttable"></table></div>
+    </section>
+
+    <section id="history">
+      <div class="sh"><div><h2>Monthly history</h2><p class="sub">Shopify sales by month for 2026, before and after the Nov 15 push. Amazon and ad spend are not included here.</p></div></div>
+      <div class="panel"><div class="legend" id="lg-hist"></div><div class="chart" id="c-hist"></div><div class="twrap" style="margin-top:12px"><table id="htable"></table></div></div>
+    </section>
+
+    <section id="launchpad">
+      <div class="sh"><div><h2>Launchpad</h2><p class="sub">Every admin, ad account and storefront in one place. Most links need you to be signed in.</p></div></div>
+      <div class="lp" id="lp"></div>
     </section>
 
     <section id="sources">
@@ -257,10 +372,11 @@ summary{cursor:pointer;font-weight:600}
     <p class="foot">Carey Growth Performance Console. Updated every day at 5:30 PM IST. Numbers are read from each platform's own reports and may change slightly as platforms finish counting.</p>
   </main>
 </div>
+</div>
 
 <dialog id="lb" aria-label="Ad details"><div class="lb" id="lbin"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
-<script src="data.js?v=202612040359"></script>
-<script src="app.js?v=202612040359"></script>
+<script src="data.js?v=202612040429"></script>
+<script src="app.js?v=202612040429"></script>
 </body>
 </html>

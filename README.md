@@ -4,6 +4,7 @@ Public dashboard of store sales and Meta ad performance for PhoneLock Pro, Essen
 Live site: https://varun-s20.github.io/Carey-Growth/ (served from the `gh-pages` branch).
 
 Static site, no build step for the page itself: `index.html`, `app.js` (all logic and charts, plain SVG), `data.js` (the numbers), `img/` (ad frames).
+Sections: overview KPIs, what stands out, daily report, brand cards, trends, ad creatives (verdicts and a detail view per ad), campaigns, products and stock, orders and shipping, traffic, monthly history, launchpad.
 Data starts on **Nov 15, 2026**. Amazon Ads is not tracked (no Amazon ads run). Google Ads has no spend and is not tracked.
 
 ## Files
@@ -46,6 +47,19 @@ Let END = today's date in US Eastern time. Window is 2026-11-15 to END. Meta dat
 5. **Amazon Seller Central** (GalleyStone account), Business Reports, Sales and Traffic by date, 2026-11-15..END:
    Save `amz_gs.txt`: `AMZ=MM/DD/YYYY,sales,orders;...` for every date that has a row.
 
-6. **Ad frames.** For any ad in the `all` or `7d` window with $20+ spend that has no entry in `source-data/thumbs.csv`, hover its thumbnail in Ads Manager, zoom the preview popover with save_to_disk, crop off the buttons, save as JPEG in `source-data/thumbs/` and add a line to `thumbs.csv`.
+6. **Creative health per ad** (same accounts, `/manage/ads`, windows `all` and `7d` only), columns
+   `name,delivery,spend,impressions,frequency,actions:link_click,actions:video_view,video_thruplay_watched_actions:video_view,actions:omni_purchase,action_values:omni_purchase`
+   (keep it to these 10 columns: Ads Manager does not render columns past the screen width).
+   Save `creative_<b>.txt`: `window@@adname|delivery|spend|impr|frequency|clicks|3s plays|thruplays|purchases|value;;...`.
 
-7. Rebuild, check, commit "Daily data refresh 2026-11-15 to END", push to `main` and `gh-pages`.
+7. **Store extras** for each brand, saved as `ops_<b>.txt` with these lines (Shopify connector for PhoneLock Pro, admin ShopifyQL URL for the others):
+   - `PRODUCTS=title|units|sales|orders;;...` from `FROM sales SHOW net_items_sold, total_sales, orders GROUP BY product_title SINCE 2026-11-15 UNTIL today ORDER BY total_sales DESC LIMIT 10`
+   - `PACE14=title|units;;...` from `FROM sales SHOW net_items_sold GROUP BY product_title SINCE -13d UNTIL today ORDER BY net_items_sold DESC LIMIT 10`
+   - `STOCK=title|units;;...` from `FROM inventory SHOW ending_inventory_units GROUP BY product_title SINCE -1d UNTIL today`
+   - `TRAFFIC=source|sessions|completed checkouts;;...` from `FROM sessions SHOW sessions, sessions_that_completed_checkout GROUP BY referrer_source SINCE 2026-11-15 UNTIL today ORDER BY sessions DESC`
+   - `MONTHS=YYYY-MM|sales|orders|new customers;;...` from `FROM sales SHOW total_sales, orders, new_customers TIMESERIES month SINCE 2026-01-01 UNTIL today`
+   - `ORDERS=open unfulfilled count|last order time|last order number|last order total|oldest open order time`. PhoneLock Pro: GraphQL `ordersCount(query:"fulfillment_status:unfulfilled status:open")` and the latest orders. Others: read the first page of the admin Orders list (order number, date, total, fulfillment status only; never copy customer names). Times as `YYYY-MM-DDTHH:MM` store time or ISO with Z.
+
+8. **Ad frames.** For any ad in the `all` or `7d` window with $20+ spend that has no entry in `source-data/thumbs.csv`, hover its thumbnail in Ads Manager, zoom the preview popover with save_to_disk, crop off the buttons, save as JPEG in `source-data/thumbs/` and add a line to `thumbs.csv`.
+
+9. Rebuild, check, commit "Daily data refresh 2026-11-15 to END", push to `main` and `gh-pages`.
