@@ -43,4 +43,12 @@ data = {
 }
 with open(os.path.join(out, 'data.js'), 'w') as fh:
     fh.write('window.CG=' + json.dumps(data, separators=(',', ':')) + ';\n')
+# Stamp script URLs so browsers and the Pages cache fetch the new files after each refresh.
+import re, time
+idx = os.path.join(out, 'index.html')
+if os.path.exists(idx):
+    v = time.strftime('%Y%m%d%H%M')
+    h = open(idx).read()
+    h = re.sub(r'src="(data|app)\.js(\?v=\w+)?"', lambda m: 'src="%s.js?v=%s"' % (m.group(1), v), h)
+    open(idx, 'w').write(h)
 print('data.js:', len(data['meta']), 'meta,', len(data['store']), 'store,', len(data['ads']), 'ads,', len(tmap), 'thumbs')
