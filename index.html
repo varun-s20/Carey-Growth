@@ -6,323 +6,260 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#f4f1ea">
 <title>Carey Growth | Performance Console</title>
-<meta name="description" content="Ad and store performance for PhoneLock Pro, Essential Cooler and Galley Stone.">
+<meta name="description" content="Daily sales and ad numbers for PhoneLock Pro, Essential Cooler and Galley Stone.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23173f2e'/%3E%3Ctext x='16' y='21' font-family='Arial' font-size='13' font-weight='700' fill='%23f4f1ea' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E">
 <style>
 :root{--g:#173f2e;--gs:#e4ece6;--ink:#15201a;--mut:#5f6b64;--line:#e3ded2;--bg:#f4f1ea;--card:#fffdf8;--ok:#2f7d55;--bad:#b4472f;--warn:#a8741a;
+  --plp:#173f2e;--ec:#c07a3a;--gsb:#5b7fa6;--spend:#b5643c;
   --sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI","Inter","Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
 .cms{max-width:1240px;margin:0 auto}
-.top{display:flex;align-items:center;gap:22px;padding:14px 24px;flex-wrap:wrap}
+.top{display:flex;align-items:center;gap:16px;padding:14px 24px;flex-wrap:wrap;justify-content:space-between}
 .logo{display:flex;align-items:center;gap:10px;white-space:nowrap}
 .mark{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--g);color:#f4f1ea;font-weight:700;font-size:13px;letter-spacing:.03em}
 .logo b{font-size:18px;letter-spacing:-.015em}
 .logo span{color:var(--mut);font-size:14px}
-.nav{display:flex;gap:18px;flex:1;flex-wrap:wrap}
-.nav a{color:var(--ink);text-decoration:none;font-size:14px;opacity:.82}
-.nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
-.sync{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--mut);white-space:nowrap}
+.sync{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--mut)}
+.sync b{color:var(--ink);font-weight:600}
 .dot{width:8px;height:8px;border-radius:50%;background:#3fae6f;box-shadow:0 0 0 3px #3fae6f33;flex:none}
-.hero{padding:36px 24px 24px;background-image:radial-gradient(#d6cfbf 1px,transparent 1.2px);background-size:18px 18px;border-top:1px solid var(--line)}
-.eyebrow{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mut);margin-bottom:14px;flex-wrap:wrap}
+.bar{position:sticky;top:0;z-index:20;background:rgba(244,241,234,.95);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.barin{display:flex;gap:10px 18px;padding:10px 24px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.chips,.seg{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:100%}
+.chips::-webkit-scrollbar,.seg::-webkit-scrollbar{display:none}
+.chip{font:inherit;font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid #cfc8b8;background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:7px;touch-action:manipulation}
+.chip i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.chip[aria-pressed="true"]{background:var(--g);border-color:var(--g);color:#f4f1ea}
+.chip[aria-pressed="true"] i{box-shadow:0 0 0 2px #f4f1ea}
+.seg{background:var(--card);border:1px solid #cfc8b8;border-radius:999px;padding:3px;gap:2px}
+.seg button{font:inherit;font-size:13.5px;border:0;background:none;color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;flex:none;touch-action:manipulation}
+.seg button[aria-pressed="true"]{background:var(--g);color:#f4f1ea}
+button:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.hero{padding:30px 24px 22px;background-image:radial-gradient(#d6cfbf 1px,transparent 1.2px);background-size:18px 18px}
+.eyebrow{font-size:13px;color:var(--mut);margin-bottom:10px}
 .eyebrow b{color:var(--g);font-weight:600}
-h1{margin:0;font-size:clamp(32px,5.2vw,56px);line-height:1.03;letter-spacing:-.035em;font-weight:400;max-width:22ch;text-wrap:balance}
+h1{margin:0;font-size:clamp(28px,4.4vw,48px);line-height:1.05;letter-spacing:-.035em;font-weight:400;text-wrap:balance}
 h1 strong{font-weight:700}
-.lede{margin:16px 0 0;font-size:17px;line-height:1.55;max-width:64ch;color:#2c3831}
-.lede b{font-weight:600;white-space:nowrap}
-.pillbar{position:sticky;top:0;z-index:10;background:rgba(244,241,234,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.pills{display:flex;gap:8px;padding:10px 24px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.pills::-webkit-scrollbar{display:none}
-.pill{font:inherit;font-size:14px;padding:9px 16px;border-radius:999px;border:1px solid #cfc8b8;background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap;flex:none;touch-action:manipulation}
-.pill[aria-pressed="true"]{background:var(--g);border-color:var(--g);color:#f4f1ea}
-.pill:focus-visible,.bcard:focus-visible{outline:2px solid var(--g);outline-offset:2px}
-.body{padding:24px 24px 40px;display:grid;gap:30px}
-section{scroll-margin-top:64px;min-width:0}
+.lede{margin:12px 0 0;font-size:16.5px;line-height:1.55;max-width:70ch;color:#2c3831}
+.lede b{font-weight:600}
+.body{padding:22px 24px 40px;display:grid;gap:34px}
+section{scroll-margin-top:120px;min-width:0}
 .sh{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px}
 h2{margin:0;font-size:22px;letter-spacing:-.02em;font-weight:600}
-h3{margin:0 0 4px;font-size:16px;font-weight:600;letter-spacing:-.01em}
-.sub{margin:4px 0 0;color:var(--mut);font-size:14px;line-height:1.5;max-width:72ch}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.split{display:grid;grid-template-columns:1.35fr 1fr;gap:12px}
-.brands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px;display:flex;flex-direction:column;gap:4px;min-width:0}
-.kpi .k{font-size:13px;color:var(--mut);display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
-.kpi .v{font-size:clamp(24px,3vw,36px);letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1;min-height:1.1em;font-weight:500}
-.kpi .s{font-size:13px;color:var(--mut);min-height:1.3em}
-.kpi .sp{height:40px;margin-top:6px}
-.kpi .m{font-size:12.5px;line-height:1.45;color:#4a564f;border-top:1px dashed var(--line);padding-top:9px;margin-top:6px}
-.tag{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--gs);color:var(--g);white-space:nowrap}
-.tag.bad{background:#f6e3dd;color:var(--bad)}.tag.warn{background:#f5ead4;color:var(--warn)}.tag.ok{background:#e1efe6;color:var(--ok)}
-.chart{position:relative;min-height:200px}
-.chart.tall{min-height:250px}
-.legend{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:2px 0 10px;min-height:18px}
-.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.legend i.line{height:3px;width:16px;border-radius:2px;vertical-align:3px}
-.legend i.dash{height:0;width:16px;border-top:3px dashed #b5643c;background:none !important;vertical-align:3px;border-radius:0}
-.tip{position:absolute;pointer-events:none;background:#fffdf8;border:1px solid var(--line);box-shadow:0 8px 24px #15201a1f;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.5;white-space:pre;z-index:3;max-width:86vw}
-svg{display:block;touch-action:pan-y}
-svg text{fill:var(--mut);font-size:12px;font-family:var(--sans)}
-svg text.lbl{fill:#2c3831;font-size:12.5px}
-svg text.val{fill:#2c3831;font-size:12.5px;font-weight:600}
-svg text.val.bad{fill:var(--bad)}svg text.val.warn{fill:var(--warn)}svg text.val.ok{fill:var(--ok)}
-svg text.big{fill:var(--ink);font-size:24px;font-weight:600;letter-spacing:-.02em}
-.donutwrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
-.keys{list-style:none;margin:0;padding:0;display:grid;gap:10px;flex:1;min-width:180px}
-.keys li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-size:14px}
-.keys i{width:11px;height:11px;border-radius:3px;display:inline-block}
-.keys b{font-variant-numeric:tabular-nums}
-.bcard{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
-.bcard[aria-pressed="true"]{border-color:var(--g);box-shadow:0 0 0 1px var(--g)}
-.bcard .bt{display:flex;align-items:center;gap:8px}
-.bcard .bt i{width:10px;height:10px;border-radius:50%}
-.bcard .bn{font-weight:600;font-size:17px;letter-spacing:-.01em}
-.bcard .bp{font-size:13px;color:var(--mut);margin-top:-6px}
-.bcard dl,.ad dl{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin:0}
-.bcard dt,.ad dt{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.03em}
-.bcard dd,.ad dd{margin:0;font-size:16px;font-variant-numeric:tabular-nums}
-.meter .ml{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:6px}
-.meter .ml b{color:var(--ink);font-size:15px}
-.meter .mb{position:relative;height:8px;border-radius:99px;background:#ece7dc}
-.meter .mb span{display:block;height:100%;border-radius:99px}
-.meter .mb em{position:absolute;top:-3px;width:2px;height:14px;background:#15201a55}
-.meter .mx{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-top:5px}
-.bcard .bs{font-size:13px;color:var(--mut);border-top:1px dashed var(--line);padding-top:10px}
-.bcard .bs b{color:var(--ink)}
-.funnel{display:grid;gap:10px}
-.fr{display:grid;gap:4px}
-.fb{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-radius:10px;color:#f4f1ea;min-width:170px}
-.fb .fs{font-size:14px}.fb .fv{font-size:20px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.frate{font-size:13px;color:var(--mut);padding-left:16px}
-.frate b{color:var(--ink)}
+h3{margin:0 0 2px;font-size:15.5px;font-weight:600;letter-spacing:-.01em}
+.sub{margin:4px 0 0;color:var(--mut);font-size:14px;line-height:1.5;max-width:76ch}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 12px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.kpi .k{font-size:13px;color:var(--mut);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.kpi .v{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.15;font-weight:500}
+.kpi .d{font-size:12.5px;color:var(--mut);display:flex;gap:6px;align-items:center;flex-wrap:wrap;min-height:20px}
+.kpi .s{font-size:12.5px;color:#3c4842;line-height:1.5;font-variant-numeric:tabular-nums}
+.kpi .sp{height:34px;margin-top:4px}
+.kpi details{font-size:12.5px;color:#4a564f;border-top:1px dashed var(--line);padding-top:7px;margin-top:4px}
+.kpi summary{font-weight:500;color:var(--mut);font-size:12px;list-style:none}
+.kpi summary::-webkit-details-marker{display:none}
+.kpi summary::before{content:"+ ";}
+.kpi details[open] summary::before{content:"\2212  "}
+.kpi details p{margin:6px 0 0;line-height:1.5}
+.dl{font-size:12px;padding:2px 8px;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.dl.up{background:#e1efe6;color:var(--ok)}.dl.down{background:#f6e3dd;color:var(--bad)}.dl.flat{background:#ece7dc;color:var(--mut)}
+.tag{font-size:11.5px;padding:2px 8px;border-radius:999px;background:var(--gs);color:var(--g);white-space:nowrap;font-weight:500}
+.tag.bad{background:#f6e3dd;color:var(--bad)}.tag.warn{background:#f5ead4;color:var(--warn)}
+.ins{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.in{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--g);border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.5}
+.in.bad{border-left-color:var(--bad)}.in.warn{border-left-color:var(--warn)}
+.in b{font-weight:600}
+.in .it{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
 .twrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
 th{text-align:left;font-weight:500;color:var(--mut);font-size:12px;letter-spacing:.02em;text-transform:uppercase;padding:0 12px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
-td{padding:12px;border-bottom:1px solid #efeadf;white-space:nowrap}
+td{padding:11px 12px;border-bottom:1px solid #efeadf;white-space:nowrap;vertical-align:top}
 th.n,td.n{text-align:right}
-tr:last-child td{border-bottom:0}
-.sw{display:inline-flex;align-items:center;gap:8px}.sw i{width:10px;height:10px;border-radius:3px;display:inline-block}
-.ctl{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mut)}
-select{font:inherit;font-size:14px;padding:8px 32px 8px 12px;border-radius:999px;border:1px solid #cfc8b8;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%235f6b64' fill='none' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 12px center;color:var(--ink);-webkit-appearance:none;appearance:none}
-.ads{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
-.ad{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.ad .ph{aspect-ratio:4/5;background:#e9e4d8;display:grid;place-items:center;color:var(--mut);font-size:13px;position:relative}
-.ad .ph img{width:100%;height:100%;object-fit:cover;display:block}
-.ad .rk{position:absolute;top:10px;left:10px;background:var(--g);color:#f4f1ea;border-radius:999px;font-size:12px;padding:3px 9px}
-.ad .bd{padding:14px;display:grid;gap:10px}
-.ad .nm{font-size:13px;line-height:1.4;font-weight:600;overflow-wrap:anywhere}
-.ad .br{font-size:12px;color:var(--mut)}
-.ad dd{font-size:15px}
-.empty{color:var(--mut);font-size:14px;padding:12px 0}
-.err{color:var(--bad);font-size:14px}
-details#glossary{border-top:1px solid var(--line);padding-top:16px}
-.adlist summary{list-style:none;display:flex;align-items:baseline;gap:8px}
-.adlist summary::-webkit-details-marker{display:none}
-.adlist[open] .sub{display:none}
-summary{cursor:pointer;font-weight:600}
+td small{display:block;color:var(--mut);font-size:12px}
+tr.tot td{font-weight:600;border-top:1.5px solid var(--ink);border-bottom:0}
+tr.cur td.n{background:#f2f6f2}
+td.na{color:#9aa39d}
+.sw{display:inline-flex;align-items:center;gap:8px}.sw i{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
+.btn{font:inherit;font-size:13.5px;padding:8px 14px;border-radius:999px;border:1px solid var(--g);background:var(--g);color:#f4f1ea;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:var(--card);color:var(--g)}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.chart{position:relative;min-height:210px}
+.legend{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin:6px 0 8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend i.ln{height:3px;width:16px;border-radius:2px;vertical-align:3px}
+.tip{position:absolute;pointer-events:none;background:#fffdf8;border:1px solid var(--line);box-shadow:0 8px 24px #15201a1f;border-radius:10px;padding:9px 11px;font-size:12.5px;line-height:1.5;white-space:pre;z-index:3}
+svg{display:block;touch-action:pan-y;overflow:visible}
+svg text{fill:var(--mut);font-size:11.5px;font-family:var(--sans)}
+.ads{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.ad{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s,transform .15s}
+.ad:hover{box-shadow:0 10px 28px #15201a1a;transform:translateY(-2px)}
+.ad:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.ad .ph{aspect-ratio:4/5;background:#e9e4d8;position:relative;overflow:hidden;display:grid;place-items:center;color:var(--mut);font-size:13px;text-align:center;padding:0}
+.ad .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.ad .ph .ini{font-size:40px;font-weight:700;color:#cfc6b4;letter-spacing:-.04em}
+.ad .rk{position:absolute;top:10px;left:10px;background:var(--g);color:#f4f1ea;border-radius:999px;font-size:12px;padding:3px 9px;font-weight:600}
+.ad .rs{position:absolute;top:10px;right:10px;border-radius:999px;font-size:12px;padding:3px 9px;font-weight:700;background:#fffdf8e8;color:var(--ink)}
+.ad .rs.good{background:#2f7d55;color:#fff}.ad .rs.zero{background:#b4472f;color:#fff}
+.ad .bd{padding:12px 14px 14px;display:grid;gap:8px}
+.ad .nm{font-size:13px;line-height:1.35;font-weight:600;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
+.ad .br{font-size:12px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.ad .br i{width:8px;height:8px;border-radius:50%}
+.mx{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.mx div{background:#f6f3ec;border-radius:8px;padding:6px 8px}
+.mx dt{font-size:10.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.03em}
+.mx dd{margin:0;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.ctl{display:flex;gap:8px;align-items:center;font-size:13.5px;color:var(--mut);flex-wrap:wrap}
+dialog{border:0;border-radius:18px;padding:0;max-width:min(860px,94vw);width:100%;background:var(--card);color:var(--ink);box-shadow:0 30px 80px #0006}
+dialog::backdrop{background:#15201acc}
+.lb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.lb .im{background:#e9e4d8;display:grid;place-items:center;min-height:300px}
+.lb .im img{width:100%;height:100%;max-height:78vh;object-fit:contain;display:block}
+.lb .tx{padding:22px;display:grid;gap:14px;align-content:start}
+.lb .x{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:#fffdf8;font-size:20px;cursor:pointer;box-shadow:0 2px 8px #0002}
+.lb dl{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin:0}
+.lb dt{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.03em}
+.lb dd{margin:0;font-size:17px;font-variant-numeric:tabular-nums}
+.lb .rd{font-size:13.5px;line-height:1.55;color:#3c4842;border-top:1px dashed var(--line);padding-top:12px;margin:0}
+.empty{color:var(--mut);font-size:14px;padding:10px 0}
 .gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px 24px;margin-top:14px;font-size:14px;line-height:1.5}
 .gl b{display:block}
+summary{cursor:pointer;font-weight:600}
 .foot{font-size:13px;color:var(--mut);line-height:1.55;margin:0}
-@media (max-width:900px){
-  .kpis,.brands{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .split{grid-template-columns:1fr}
-  .nav{display:none}
-}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#f4f1ea;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
+.toast.on{opacity:1}
+@media (max-width:980px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.charts{grid-template-columns:1fr}}
 @media (max-width:640px){
   body{font-size:14px}
-  .top{padding:12px 16px;gap:10px;justify-content:space-between}
-  .logo span{display:none}
-  .sync{font-size:12px;padding:5px 10px}
-  .hero{padding:26px 16px 20px}
-  .lede{font-size:15.5px}
-  .pills{padding:10px 16px}
-  .body{padding:18px 12px 32px;gap:26px}
+  .top{padding:12px 14px;gap:8px}
+  .logo span:not(.mark){display:none}
+  .sync{font-size:11.5px;padding:5px 10px}
+  .barin{padding:8px 12px;gap:8px}
+  .chip{padding:7px 12px;font-size:13px}
+  .seg button{padding:6px 10px;font-size:13px}
+  .hero{padding:22px 16px 18px}
+  .lede{font-size:15px}
+  .body{padding:18px 12px 32px;gap:28px}
   .sh{padding:0 4px}
-  .panel{padding:16px 14px;border-radius:14px}
+  .panel{padding:14px 12px;border-radius:14px}
   .kpis{gap:8px}
-  .kpi{padding:14px 12px 12px;border-radius:14px}
-  .kpi .v{font-size:23px}
-  .kpi .m{font-size:12px}
-  .brands{grid-template-columns:1fr}
-  .ads{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:74%;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 4px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .kpi{padding:12px 12px 10px;border-radius:14px}
+  .kpi .v{font-size:22px}
+  .kpi .s{font-size:12px}
+  .ads{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 4px 8px;scrollbar-width:none}
   .ads::-webkit-scrollbar{display:none}
   .ad{scroll-snap-align:start}
-  th,td{padding:10px 8px}
+  .ad:hover{transform:none}
+  th,td{padding:9px 8px}
   .twrap table td:first-child,.twrap table th:first-child{position:sticky;left:0;background:var(--card);z-index:1;box-shadow:1px 0 0 var(--line)}
-  .twrap table td:first-child{white-space:normal;min-width:120px;max-width:160px;overflow-wrap:anywhere;font-size:13px}
-  .pill{padding:8px 14px;font-size:13.5px}
-  .fb .fv{font-size:18px}
-  .keys li{font-size:13px}
+  .twrap table td:first-child{white-space:normal;min-width:118px;max-width:150px;overflow-wrap:anywhere;font-size:13px}
+  .lb{grid-template-columns:1fr}
+  .lb .im img{max-height:52vh}
   .gl{grid-template-columns:1fr}
 }
-@media (max-width:380px){.kpis{grid-template-columns:1fr}}
-@media print{.pillbar,.nav,.ctl{display:none}}
+@media print{.bar{position:static}.btn{display:none}}
 </style>
 </head>
 <body>
-<div class="cms" id="top">
+<div class="cms">
   <header class="top">
     <div class="logo"><span class="mark">CG</span><b>Carey Growth</b><span>Performance Console</span></div>
-    <nav class="nav" aria-label="Sections">
-      <a href="#overview">Overview</a><a href="#trend">Daily</a><a href="#brands">Brands</a><a href="#channels">Channels</a><a href="#ads">Ads</a><a href="#store">Store</a><a href="#sources">Sources</a>
-    </nav>
-    <span class="sync"><span class="dot"></span>Data through&nbsp;<span data-draw="through"></span></span>
+    <span class="sync"><span class="dot"></span><span id="sync"></span></span>
   </header>
 
-  <div class="hero" id="overview">
-    <div class="eyebrow"><b data-draw="scope"></b><span>Meta, Amazon and Shopify. Updates daily at 5:30 PM IST.</span></div>
-    <h1>Every ad dollar, <strong>accounted for</strong></h1>
-    <p class="lede">From <b data-draw="p-start"></b> to <b data-draw="p-end"></b>, ad spend was <b data-draw="h-spend"></b> and the ad platforms report <b data-draw="h-rev"></b> in sales from those ads, a return of <b data-draw="h-roas"></b> per dollar.</p>
-  </div>
-
-  <div class="pillbar">
-    <div class="pills" role="group" aria-label="Brand">
-      <button class="pill" data-brand="">All brands</button>
-      <button class="pill" data-brand="PhoneLock Pro">PhoneLock Pro</button>
-      <button class="pill" data-brand="Essential Cooler">Essential Cooler</button>
-      <button class="pill" data-brand="Galley Stone">Galley Stone</button>
+  <div class="bar">
+    <div class="barin">
+      <div class="chips" id="chips" role="group" aria-label="Brands"></div>
+      <div class="seg" id="seg" role="group" aria-label="Date range"></div>
     </div>
   </div>
 
+  <div class="hero">
+    <div class="eyebrow" id="eyebrow"></div>
+    <h1 id="h1"></h1>
+    <p class="lede" id="lede"></p>
+  </div>
+
   <main class="body">
-    <section id="kpis" aria-label="Key numbers">
-      <div class="kpis">
-        <div class="kpi"><div class="k">Ad spend</div><div class="v" data-draw="k-spend"></div><div class="s" data-draw="k-spend-s"></div><div class="sp" data-draw="sp-spend"></div><div class="m">What the ad platforms charged to run the ads.</div></div>
-        <div class="kpi"><div class="k">Ad revenue</div><div class="v" data-draw="k-rev"></div><div class="s">As reported by Meta and Amazon</div><div class="sp" data-draw="sp-rev"></div><div class="m">Sales each platform credits to its own ads. Two platforms can count the same order.</div></div>
-        <div class="kpi"><div class="k">ROAS <span data-draw="k-roas-tag"></span></div><div class="v" data-draw="k-roas"></div><div class="s">Ad revenue divided by ad spend</div><div class="m">Return on ad spend. 1.0x means the ads brought back what they cost; 2.0x means $2 back for each $1.</div></div>
-        <div class="kpi"><div class="k">Purchases</div><div class="v" data-draw="k-purch"></div><div class="s">Tracked by the ad platforms</div><div class="sp" data-draw="sp-purch"></div><div class="m">Orders the platforms link back to someone seeing or clicking an ad.</div></div>
-        <div class="kpi"><div class="k">Cost per purchase</div><div class="v" data-draw="k-cpa"></div><div class="s">Ad spend divided by purchases</div><div class="m">The ad cost of one sale. Compare it with the profit on one order.</div></div>
-        <div class="kpi"><div class="k">Store sales</div><div class="v" data-draw="k-store"></div><div class="s" data-draw="k-store-s"></div><div class="sp" data-draw="sp-store"></div><div class="m">All sales in the Shopify stores and on Amazon, from ads and everything else.</div></div>
+    <section id="kpis-sec" aria-label="Key numbers">
+      <div class="kpis" id="kpis"></div>
+    </section>
+
+    <section id="stands">
+      <div class="sh"><div><h2>What stands out</h2><p class="sub">Facts picked out of the numbers for the range you chose. Nothing here is a guess.</p></div></div>
+      <div class="ins" id="insights"></div>
+    </section>
+
+    <section id="daily">
+      <div class="sh">
+        <div><h2>The daily numbers</h2><p class="sub">Store sales and orders by brand and channel. Amazon reports about a day late, so its recent days fill in on the next update.</p></div>
+        <button class="btn" id="copy" type="button">Copy for Slack</button>
+      </div>
+      <div class="panel twrap"><table id="dtable"></table></div>
+    </section>
+
+    <section id="trends">
+      <div class="sh"><div><h2>Trends</h2><p class="sub">Every day since Nov 15. The shaded band is the range you picked. Tap or hover a day for its numbers.</p></div></div>
+      <div class="charts">
+        <div class="panel"><h3>Sales and ad spend</h3><div class="legend" id="lg-sales"></div><div class="chart" id="c-sales"></div></div>
+        <div class="panel"><h3>Efficiency</h3><div class="legend" id="lg-eff"></div><div class="chart" id="c-eff"></div></div>
+        <div class="panel"><h3>Store traffic</h3><div class="legend" id="lg-traf"></div><div class="chart" id="c-traf"></div></div>
+        <div class="panel"><h3>Orders by brand</h3><div class="legend" id="lg-ord"></div><div class="chart" id="c-ord"></div></div>
       </div>
     </section>
 
-    <section id="trend">
-      <div class="sh"><div><h2>Day by day</h2><p class="sub">Bars are ad spend, split by channel. The solid line is the sales the platforms credit to ads. The dashed line is store sales, Shopify and Amazon together. Tap or hover a day for its numbers.</p></div></div>
-      <div class="panel">
-        <div class="legend" data-draw="trend-legend"></div>
-        <div class="chart tall" data-draw="trend"></div>
-      </div>
-    </section>
-
-    <section id="mix">
-      <div class="split">
-        <div class="panel">
-          <h3>Spend against ad revenue, by channel</h3>
-          <p class="sub" style="margin-bottom:12px">Dark bar is spend, light bar is ad revenue. The number on the right is ROAS.</p>
-          <div class="chart" data-draw="chanbars"></div>
-        </div>
-        <div class="panel">
-          <h3>Where the spend went</h3>
-          <p class="sub" style="margin-bottom:12px">Share of total ad spend by channel.</p>
-          <div class="chart" data-draw="donut"></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="brands">
-      <div class="sh"><div><h2>Brands side by side</h2><p class="sub">All three brands for the same dates. Tap a brand to filter the whole page.</p></div></div>
-      <div class="brands" data-draw="brandcards"></div>
-    </section>
-
-    <section id="channels">
-      <div class="split">
-        <div class="panel">
-          <h3>Channels</h3>
-          <p class="sub" style="margin-bottom:12px">CTR is the share of people who saw an ad and clicked it. CPM is the cost to show an ad 1,000 times. Amazon does not report these per day, so they show as n/a.</p>
-          <div class="twrap">
-            <table aria-label="Channel performance">
-              <thead><tr><th>Brand</th><th>Platform</th><th class="n">Spend</th><th class="n">Ad revenue</th><th class="n">ROAS</th><th class="n">Purchases</th><th class="n">Per purchase</th><th class="n">CTR</th><th class="n">CPM</th></tr></thead>
-              <tbody data-draw="channels"></tbody>
-            </table>
-          </div>
-        </div>
-        <div class="panel">
-          <h3>Meta funnel</h3>
-          <p class="sub" style="margin-bottom:14px">How many people saw the ads, clicked through, then bought.</p>
-          <div class="funnel" data-draw="funnel"></div>
-        </div>
-      </div>
+    <section id="camps">
+      <div class="sh"><div><h2>Meta campaigns</h2><p class="sub">Each campaign for the range you picked, biggest spend first.</p></div></div>
+      <div class="panel twrap"><table id="ctable"></table></div>
     </section>
 
     <section id="ads">
       <div class="sh">
-        <div><h2>Ads</h2><p class="sub">Meta ads with spend in the period. Each picture is a frame from the ad, to match it with the raw footage.</p></div>
-        <label class="ctl">Rank by
-          <select id="sort" aria-label="Rank ads by">
-            <option value="purchases">Most purchases</option>
-            <option value="roas">Best ROAS</option>
-            <option value="spend">Most spend</option>
-            <option value="cpa">Cheapest purchase</option>
-          </select>
-        </label>
+        <div><h2>The ads</h2><p class="sub">Every Meta ad that spent money in this range. The badge in the top corner is ROAS (sales Meta credits to the ad for each $1 spent). Tap an ad to see it larger with all its numbers.</p></div>
+        <div class="ctl">Sort by <div class="seg" id="adsort"></div></div>
       </div>
-      <div class="ads" data-draw="adcards"></div>
-      <div class="panel" style="margin-top:14px">
-        <h3>Top 10 ads: spend and sales</h3>
-        <p class="sub" style="margin-bottom:12px">Bar length is spend. Faded bars had no purchases.</p>
-        <div class="chart" data-draw="adbars"></div>
+      <div class="ads" id="adgrid"></div>
+      <p class="foot" id="adnote" style="margin-top:10px"></p>
+    </section>
+
+    <section id="sources">
+      <div class="sh"><div><h2>Where the numbers come from</h2><p class="sub">Pulled straight from each platform's own screens through Claude in Chrome and the Shopify connector, then published here.</p></div></div>
+      <div class="panel twrap">
+        <table>
+          <thead><tr><th>Source</th><th>What it gives</th><th>Brands</th><th>Freshness</th></tr></thead>
+          <tbody>
+            <tr><td>Meta Ads Manager</td><td>Spend, impressions, link clicks, purchases and purchase value by campaign, day and ad</td><td>All three</td><td>Same day</td></tr>
+            <tr><td>Shopify</td><td>Sales, orders, discounts, returns, new customers, sessions, carts and checkouts</td><td>All three</td><td>Same day</td></tr>
+            <tr><td>Amazon Seller Central</td><td>Sales and orders from the Business Reports, by date</td><td>Galley Stone</td><td>About one day behind</td></tr>
+          </tbody>
+        </table>
       </div>
-      <details class="panel adlist" style="margin-top:14px">
-        <summary><h3 style="display:inline">Every ad with spend</h3> <span class="sub">tap to show</span></summary>
-        <div class="twrap" style="margin-top:12px">
-          <table aria-label="All ads">
-            <thead><tr><th>Ad</th><th>Brand</th><th class="n">Spend</th><th class="n">Purchases</th><th class="n">Ad revenue</th><th class="n">ROAS</th><th class="n">Per purchase</th><th class="n">CTR</th></tr></thead>
-            <tbody data-draw="adtable"></tbody>
-          </table>
+      <details id="glossary" style="margin-top:18px">
+        <summary>What each number means and how to use it</summary>
+        <div class="gl">
+          <div><b>Sales</b>What customers paid in the store after discounts and returns, before shipping costs. Shopify plus Amazon where Amazon has reported.</div>
+          <div><b>Orders</b>Number of checkouts completed. One order can hold several items.</div>
+          <div><b>Average order</b>Sales divided by orders. Bundles and upsells push it up; discounts pull it down.</div>
+          <div><b>Meta ad spend</b>What Meta charged to show the ads. This is the cost side of every ratio below.</div>
+          <div><b>MER</b>Shopify sales divided by Meta ad spend. It counts every Shopify sale, not just the ones Meta claims, so it is the most honest view of whether ads pay. Above 2.0x is healthy for most stores; below 1.0x means the store took in less than the ads cost.</div>
+          <div><b>Meta ROAS</b>Sales Meta credits to its own ads divided by spend. Meta can count a sale that would have happened anyway, so read it next to MER. Use it to compare one campaign or ad against another.</div>
+          <div><b>Cost per order</b>Meta spend divided by Shopify orders. Compare it with the profit on one order: if it is higher, each order is losing money.</div>
+          <div><b>Sessions</b>Visits to the Shopify store from any source. More ad spend should mean more sessions.</div>
+          <div><b>Conversion rate</b>Shopify orders divided by sessions. If traffic rises but this falls, the landing page or offer is the problem, not the ads.</div>
+          <div><b>CTR</b>Link clicks divided by impressions. Shows whether the ad image or video makes people stop and tap. Under 1% usually means the creative needs work.</div>
+          <div><b>Cost per purchase</b>Ad spend divided by the purchases Meta credits to that ad. Pause ads where this stays well above your profit per order.</div>
+          <div><b>vs last period</b>Each number is compared with the same number of days just before. When those days fall before Nov 15 there is nothing to compare, so it shows n/a.</div>
         </div>
       </details>
     </section>
 
-    <section id="store">
-      <div class="sh"><div><h2>Store sales</h2><p class="sub">What actually sold in each Shopify store and on Amazon, whether it came from an ad or not. Store ROAS on the brand cards is these sales divided by that brand's ad spend.</p></div></div>
-      <div class="panel">
-        <h3>Store sales by day</h3>
-        <div class="legend"><span><i style="background:#7fa392"></i>Shopify</span><span><i style="background:#3f6f8a"></i>Amazon</span></div>
-        <div class="chart" data-draw="storechart"></div>
-      </div>
-      <div class="panel" style="margin-top:12px">
-        <div class="twrap">
-          <table aria-label="Store results">
-            <thead><tr><th>Brand</th><th>Store</th><th class="n">Sales</th><th class="n">Orders</th><th class="n">Average order</th><th class="n">Visits</th><th class="n">Visits that bought</th></tr></thead>
-            <tbody data-draw="storetable"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section id="sources">
-      <div class="sh"><div><h2>Data sources</h2><p class="sub">Where each number comes from. Last updated <span data-draw="updated"></span>.</p></div></div>
-      <div class="panel">
-        <div class="twrap">
-          <table aria-label="Data sources">
-            <thead><tr><th>Platform</th><th>Brand</th><th>Status</th><th>Detail</th></tr></thead>
-            <tbody data-draw="conns"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <details id="glossary">
-      <summary>Glossary</summary>
-      <div class="gl">
-        <div><b>Spend</b>What the platform charged to run the ads.</div>
-        <div><b>Impressions</b>How many times an ad was shown. One person can see it more than once.</div>
-        <div><b>Link clicks</b>Clicks that went through to the website.</div>
-        <div><b>CTR (click-through rate)</b>Clicks divided by impressions. Around 1% is typical on Meta.</div>
-        <div><b>CPM</b>Cost to show an ad 1,000 times. It rises in busy weeks like Black Friday.</div>
-        <div><b>Purchases</b>Orders the platform links to an ad, within its own attribution window.</div>
-        <div><b>Ad revenue</b>The value of those purchases, as the platform reports it.</div>
-        <div><b>ROAS</b>Ad revenue divided by spend. 2.0x means $2 back for every $1.</div>
-        <div><b>Cost per purchase</b>Spend divided by purchases.</div>
-        <div><b>Store ROAS</b>All store sales divided by all ad spend for that brand.</div>
-      </div>
-    </details>
-    <p class="foot">Read from Meta Ads Manager, the Amazon Ads console, Amazon Seller Central and Shopify. Meta and Amazon use their own attribution windows, so their purchase counts will not match store order counts exactly.</p>
+    <p class="foot">Carey Growth Performance Console. Updated every day at 5:30 PM IST. Numbers are read from each platform's own reports and may change slightly as platforms finish counting.</p>
   </main>
 </div>
-<script src="vendor/d3.min.js"></script>
+
+<dialog id="lb" aria-label="Ad details"><div class="lb" id="lbin"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
 <script src="data.js"></script>
 <script src="app.js"></script>
 </body>

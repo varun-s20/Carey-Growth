@@ -1,46 +1,46 @@
-"""Builds the public Carey Growth site's data.js from the dashboard CSV files.
+"""Builds the public Carey Growth site's data.js from the CSV files in source-data.
 
-Usage: python3 build.py <csv_dir> <thumb_dir> <out_dir>
-- csv_dir holds ad_daily.csv, top_ads.csv, store_daily.csv, store_summary.csv, connections.csv
-- top_ads.csv's thumbnail column may hold a file name found in thumb_dir (or a /_blob/<id> url,
-  mapped through thumb_map.json in csv_dir if present)
-- out_dir gets data.js and img/<file>
+Usage: python3 tools/build.py <csv_dir> <thumb_dir> <out_dir>
+Reads meta_daily.csv, ad_windows.csv, store_daily.csv, thumbs.csv and pulled.txt.
+Copies every thumbnail named in thumbs.csv from thumb_dir into <out_dir>/img and writes <out_dir>/data.js.
 """
-import csv, json, os, shutil, sys, datetime
+import csv, json, os, shutil, sys
 
-csv_dir, thumb_dir, out_dir = sys.argv[1], sys.argv[2], sys.argv[3]
-NUM = {"spend", "impressions", "clicks", "purchases", "revenue", "link_clicks", "store_sales", "orders", "sessions", "conversion_rate"}
+src, thumbs, out = sys.argv[1], sys.argv[2], sys.argv[3]
+START = '2026-11-15'
 
-def load(name):
-    rows = []
-    with open(os.path.join(csv_dir, name), newline="") as f:
-        for r in csv.DictReader(f):
-            for k, v in list(r.items()):
-                if k in NUM:
-                    r[k] = None if v == "" else float(v)
-            rows.append(r)
-    return rows
 
-data = {k: load(k + ".csv") for k in ["ad_daily", "top_ads", "store_daily", "store_summary", "connections"]}
+def rows(name):
+    p = os.path.join(src, name)
+    return list(csv.DictReader(open(p))) if os.path.exists(p) else []
 
+
+def n(v):
+    if v in ('', None):
+        return None
+    f = float(v)
+    return int(f) if f.is_integer() else round(f, 2)
+
+
+os.makedirs(os.path.join(out, 'img'), exist_ok=True)
 tmap = {}
-mp = os.path.join(csv_dir, "thumb_map.json")
-if os.path.exists(mp):
-    tmap = json.load(open(mp))
-os.makedirs(os.path.join(out_dir, "img"), exist_ok=True)
-for r in data["top_ads"]:
-    t = r.get("thumbnail") or ""
-    t = tmap.get(t, t)
-    src = os.path.join(thumb_dir, os.path.basename(t)) if t else ""
-    if src and os.path.exists(src):
-        shutil.copy(src, os.path.join(out_dir, "img", os.path.basename(t)))
-        r["thumbnail"] = "img/" + os.path.basename(t)
-    else:
-        r["thumbnail"] = ""
+for r in rows('thumbs.csv'):
+    f = r['file'].strip()
+    if f and os.path.exists(os.path.join(thumbs, f)):
+        shutil.copy(os.path.join(thumbs, f), os.path.join(out, 'img', f))
+        tmap[r['ad'].strip()] = 'img/' + f
 
-meta = {"updated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes")}
-with open(os.path.join(out_dir, "data.js"), "w") as f:
-    f.write("window.CG_DATA = ")
-    json.dump({"meta": meta, "datasets": data}, f, separators=(",", ":"))
-    f.write(";\n")
-print("rows:", {k: len(v) for k, v in data.items()}, "thumbs:", sum(1 for r in data["top_ads"] if r["thumbnail"]))
+M = ['spend', 'impressions', 'link_clicks', 'purchases', 'revenue']
+S = ['sales', 'orders', 'gross', 'discounts', 'returns', 'new_customers', 'sessions', 'carts', 'checkouts', 'completed']
+data = {
+    'pulled_at': open(os.path.join(src, 'pulled.txt')).read().strip(),
+    'start': START,
+    'meta_cols': M,
+    'store_cols': S,
+    'meta': [[r['date'], r['brand'], r['campaign']] + [n(r[c]) for c in M] for r in rows('meta_daily.csv') if r['date'] >= START],
+    'store': [[r['date'], r['brand'], r['channel']] + [n(r.get(c)) for c in S] for r in rows('store_daily.csv') if r['date'] >= START],
+    'ads': [[r['window'], r['brand'], r['ad']] + [n(r[c]) for c in M] + [tmap.get(r['ad'].strip())] for r in rows('ad_windows.csv') if float(r['spend'] or 0) > 0],
+}
+with open(os.path.join(out, 'data.js'), 'w') as fh:
+    fh.write('window.CG=' + json.dumps(data, separators=(',', ':')) + ';\n')
+print('data.js:', len(data['meta']), 'meta,', len(data['store']), 'store,', len(data['ads']), 'ads,', len(tmap), 'thumbs')
