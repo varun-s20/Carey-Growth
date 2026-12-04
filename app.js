@@ -2,9 +2,9 @@
 'use strict';
 var D = window.CG;
 var BRANDS = [
-  { id: 'plp', name: 'PhoneLock Pro', c: '#2e6b52' },
-  { id: 'ec', name: 'Essential Cooler', c: '#c47a35' },
-  { id: 'gs', name: 'Galley Stone', c: '#4f74a3' }
+  { id: 'plp', name: 'PhoneLock Pro', c: '#2E44E8' },
+  { id: 'ec', name: 'Essential Cooler', c: '#EE8A14' },
+  { id: 'gs', name: 'Galley Stone', c: '#0E9F8E' }
 ];
 var BY_NAME = {}; BRANDS.forEach(function (b) { BY_NAME[b.name] = b; });
 var RANGES = [
@@ -12,7 +12,7 @@ var RANGES = [
   { id: 'mtd', label: 'MTD' }, { id: '7d', label: '7D' }, { id: '14d', label: '14D' }, { id: 'all', label: 'Since Nov 15' }
 ];
 var SORTS = [{ id: 'spend', label: 'Spend' }, { id: 'purchases', label: 'Purchases' }, { id: 'roas', label: 'ROAS' }];
-var SPEND_C = '#d0562f';
+var SPEND_C = '#D9467A';
 
 /* ---------- dates ---------- */
 function P(s) { var a = s.split('-'); return new Date(Date.UTC(+a[0], +a[1] - 1, +a[2])); }
@@ -138,7 +138,7 @@ function spark(box, pts, R, color) {
   var X = function (i) { return n === 1 ? w / 2 : 2 + i * (w - 4) / (n - 1); }, Y = function (v) { return h - 3 - (v - mn) / (mx - mn) * (h - 6); };
   var s = el('svg', { width: w, height: h, viewBox: '0 0 ' + w + ' ' + h }, box);
   var i0 = DAYS.indexOf(R.s), i1 = DAYS.indexOf(R.e);
-  el('rect', { x: X(i0) - (n > 1 ? (w / n) / 2 : 4), y: 0, width: Math.max(6, X(i1) - X(i0) + (n > 1 ? w / n : 8)), height: h, fill: '#173f2e', opacity: .08, rx: 3 }, s);
+  el('rect', { x: X(i0) - (n > 1 ? (w / n) / 2 : 4), y: 0, width: Math.max(6, X(i1) - X(i0) + (n > 1 ? w / n : 8)), height: h, fill: '#2E44E8', opacity: .08, rx: 3 }, s);
   var d = '', pen = false;
   pts.forEach(function (p, i) { if (p.v == null) { pen = false; return; } d += (pen ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(p.v).toFixed(1); pen = true; });
   el('path', { d: d, fill: 'none', stroke: color, 'stroke-width': 1.8, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, s);
@@ -150,7 +150,7 @@ function chart(box, cfg) {
   var w = box.clientWidth || 500, h = 210, m = { l: 44, r: cfg.right ? 40 : 8, t: 8, b: 24 }, iw = w - m.l - m.r, ih = h - m.t - m.b, n = DAYS.length, bw = iw / n;
   var s = el('svg', { width: w, height: h, viewBox: '0 0 ' + w + ' ' + h }, box);
   var R = cfg.R, i0 = DAYS.indexOf(R.s), i1 = DAYS.indexOf(R.e);
-  el('rect', { x: m.l + i0 * bw, y: m.t, width: (i1 - i0 + 1) * bw, height: ih, fill: '#173f2e', opacity: .07 }, s);
+  el('rect', { x: m.l + i0 * bw, y: m.t, width: (i1 - i0 + 1) * bw, height: ih, fill: '#2E44E8', opacity: .07 }, s);
   var lmax = 0;
   DAYS.forEach(function (d, i) { var t = 0; (cfg.stacks || []).forEach(function (st2) { t += Math.max(0, st2.f(d) || 0); }); lmax = Math.max(lmax, t); (cfg.lines || []).forEach(function (ln) { if (!ln.right) lmax = Math.max(lmax, ln.f(d) || 0); }); });
   lmax = nice(lmax || 1);
@@ -158,7 +158,7 @@ function chart(box, cfg) {
   var Y = function (v) { return m.t + ih - v / lmax * ih; }, YR = function (v) { return m.t + ih - v / rmax * ih; };
   for (var g = 0; g <= 4; g++) {
     var gv = lmax * g / 4, gy = Y(gv);
-    el('line', { x1: m.l, x2: m.l + iw, y1: gy, y2: gy, stroke: '#e9e4d8' }, s);
+    el('line', { x1: m.l, x2: m.l + iw, y1: gy, y2: gy, stroke: '#E3E6EC' }, s);
     el('text', { x: m.l - 6, y: gy + 4, 'text-anchor': 'end' }, s).textContent = cfg.fmt(gv);
     if (cfg.right) el('text', { x: m.l + iw + 6, y: YR(rmax * g / 4) + 4 }, s).textContent = cfg.rfmt(rmax * g / 4);
   }
@@ -172,9 +172,9 @@ function chart(box, cfg) {
     DAYS.forEach(function (d, i) { var v = ln.f(d); if (v == null) { pen = false; return; } d2 += (pen ? 'L' : 'M') + (m.l + i * bw + bw / 2).toFixed(1) + ' ' + YY(v).toFixed(1); pen = true; });
     el('path', { d: d2, fill: 'none', stroke: ln.c, 'stroke-width': 2.2, 'stroke-dasharray': ln.dash ? '5 4' : '', 'stroke-linejoin': 'round' }, s);
   });
-  if (cfg.ref != null) { var ry = (cfg.refRight ? YR : Y)(cfg.ref); el('line', { x1: m.l, x2: m.l + iw, y1: ry, y2: ry, stroke: '#15201a', 'stroke-dasharray': '2 3', opacity: .45 }, s); }
+  if (cfg.ref != null) { var ry = (cfg.refRight ? YR : Y)(cfg.ref); el('line', { x1: m.l, x2: m.l + iw, y1: ry, y2: ry, stroke: '#0B1220', 'stroke-dasharray': '2 3', opacity: .45 }, s); }
   var tip = document.createElement('div'); tip.className = 'tip'; tip.style.display = 'none'; box.appendChild(tip);
-  var hl = el('rect', { x: 0, y: m.t, width: bw, height: ih, fill: '#15201a', opacity: 0 }, s);
+  var hl = el('rect', { x: 0, y: m.t, width: bw, height: ih, fill: '#0B1220', opacity: 0 }, s);
   function show(ev) {
     var r = s.getBoundingClientRect(), px = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left, i = Math.floor((px - m.l) / bw);
     if (i < 0 || i >= n) { hide(); return; }
@@ -203,15 +203,15 @@ function drawCharts(R) {
   });
   chart(document.getElementById('c-eff'), {
     R: R, lg: 'lg-eff', fmt: function (v) { return (Math.round(v * 100) / 100) + 'x'; }, ref: 1,
-    lines: [{ c: '#173f2e', f: function (d) { return dayAll(d).mer; } }, { c: '#8fb39c', dash: true, f: function (d) { return dayAll(d).roas; } }],
-    legend: [{ c: '#173f2e', t: 'MER (Shopify sales ÷ spend)', line: true }, { c: '#8fb39c', t: 'Meta ROAS', line: true }, { c: '#15201a73', t: 'Dotted line = break even (1.0x)', line: true }],
+    lines: [{ c: '#2E44E8', f: function (d) { return dayAll(d).mer; } }, { c: '#98A2B3', dash: true, f: function (d) { return dayAll(d).roas; } }],
+    legend: [{ c: '#2E44E8', t: 'MER (Shopify sales ÷ spend)', line: true }, { c: '#98A2B3', t: 'Meta ROAS', line: true }, { c: '#0B122073', t: 'Dotted line = break even (1.0x)', line: true }],
     tip: function (d) { var o = dayAll(d); return 'MER ' + xx(o.mer) + '\nMeta ROAS ' + xx(o.roas) + '\nSpend ' + money(o.spend); }
   });
   chart(document.getElementById('c-traf'), {
     R: R, lg: 'lg-traf', fmt: function (v) { return int(v); }, right: true, rfmt: function (v) { return pct(v, v < 0.1 ? 1 : 0); },
-    stacks: [{ c: '#cfdccf', f: function (d) { return dayAll(d).sess; } }],
-    lines: [{ c: '#173f2e', right: true, f: function (d) { return dayAll(d).cr; } }],
-    legend: [{ c: '#cfdccf', t: 'Shopify sessions (left)' }, { c: '#173f2e', t: 'Conversion rate (right)', line: true }],
+    stacks: [{ c: '#C9D2FB', f: function (d) { return dayAll(d).sess; } }],
+    lines: [{ c: '#2E44E8', right: true, f: function (d) { return dayAll(d).cr; } }],
+    legend: [{ c: '#C9D2FB', t: 'Shopify sessions (left)' }, { c: '#2E44E8', t: 'Conversion rate (right)', line: true }],
     tip: function (d) { var o = dayAll(d); return 'Sessions ' + int(o.sess) + '\nAdded to cart ' + int(o.carts) + '\nReached checkout ' + int(o.chk) + '\nConversion ' + pct(o.cr, 2); }
   });
   chart(document.getElementById('c-ord'), {
@@ -409,7 +409,11 @@ function drawNav() {
   var waiting = BRANDS.reduce(function (t, b) { return t + (on(b.name) && OPS[b.name] && OPS[b.name].orders ? OPS[b.name].orders.open : 0); }, 0);
   var adsN = ADS.filter(function (a) { return a.w === AWIN[st.range] && on(a.brand) && a.spend >= 1; }).length;
   var cnt = function (id) { return id === 'ads' ? '<span class="cnt">' + adsN + '</span>' : id === 'orders' && waiting ? '<span class="cnt warn">' + waiting + '</span>' : ''; };
-  document.getElementById('tabs').innerHTML = VIEWS.map(function (v) { return '<a class="tab" href="#' + v[0] + '"' + (VIEW === v[0] ? ' aria-current="page"' : '') + '>' + ic(v[2]) + v[1] + cnt(v[0]) + '</a>'; }).join('');
+  var TOP = ['overview', 'brands', 'ads', 'products', 'orders'], rest = VIEWS.filter(function (v) { return TOP.indexOf(v[0]) < 0; }), inRest = rest.some(function (v) { return v[0] === VIEW; });
+  var wasOpen = document.querySelector('.more.open');
+  document.getElementById('tabs').innerHTML = VIEWS.filter(function (v) { return TOP.indexOf(v[0]) >= 0; }).map(function (v) { return '<a class="tab" href="#' + v[0] + '"' + (VIEW === v[0] ? ' aria-current="page"' : '') + '>' + ic(v[2]) + v[1] + '</a>'; }).join('') +
+    '<div class="more' + (wasOpen ? ' open' : '') + '"><button class="tab" type="button" id="moretab" aria-haspopup="true" aria-expanded="' + (!!wasOpen) + '"' + (inRest ? ' aria-current="page"' : '') + '>' + ic('more') + (inRest ? rest.filter(function (v) { return v[0] === VIEW; })[0][1] : 'More') + '</button><div class="menu" role="menu">' +
+    rest.map(function (v) { return '<a role="menuitem" href="#' + v[0] + '"' + (VIEW === v[0] ? ' aria-current="page"' : '') + '>' + ic(v[2]) + v[1] + cnt(v[0]) + '</a>'; }).join('') + '</div></div>';
   var inMore = MAIN_M.indexOf(VIEW) < 0;
   document.getElementById('mbar').innerHTML = MAIN_M.map(function (id) { var v = VIEWS.filter(function (x) { return x[0] === id; })[0]; return '<a href="#' + id + '"' + (VIEW === id ? ' aria-current="page"' : '') + '>' + ic(v[2], 'l') + v[1] + '</a>'; }).join('') + '<button type="button" id="morebtn"' + (inMore ? ' aria-current="page"' : '') + '>' + ic('more', 'l') + 'More</button>';
   document.getElementById('sheetin').innerHTML = VIEWS.filter(function (v) { return MAIN_M.indexOf(v[0]) < 0; }).map(function (v) { return '<a href="#' + v[0] + '">' + ic(v[2]) + v[1] + cnt(v[0]) + '</a>'; }).join('');
@@ -422,6 +426,13 @@ function showView(id, keepScroll) {
   render();
 }
 window.addEventListener('hashchange', function () { var v = viewFromHash(); if (v !== VIEW) showView(v); });
+document.getElementById('tabs').addEventListener('click', function (e) {
+  var m = e.target.closest('#moretab'); var box = document.querySelector('.more');
+  if (m) { box.classList.toggle('open'); m.setAttribute('aria-expanded', box.classList.contains('open')); return; }
+  if (e.target.closest('.menu a') && box) box.classList.remove('open');
+});
+document.addEventListener('click', function (e) { var box = document.querySelector('.more.open'); if (box && !e.target.closest('.more')) box.classList.remove('open'); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var box = document.querySelector('.more.open'); if (box) box.classList.remove('open'); } });
 document.getElementById('mbar').addEventListener('click', function (e) { if (e.target.closest('#morebtn')) document.body.classList.add('sheet-open'); });
 document.getElementById('sheetin').addEventListener('click', function () { document.body.classList.remove('sheet-open'); });
 
@@ -495,7 +506,7 @@ function drawHistory() {
   var w = box.clientWidth || 600, hh = 220, ml = 50, mb = 24, iw = w - ml - 8, ih = hh - mb - 8, n = months.length || 1, bw = iw / n;
   var mx = nice(Math.max.apply(null, months.map(function (m) { return bs.reduce(function (t, b) { return t + v(b, m, 1); }, 0); }).concat([1])));
   var s = el('svg', { width: w, height: hh, viewBox: '0 0 ' + w + ' ' + hh }, box);
-  for (var g = 0; g <= 4; g++) { var y = 8 + ih - ih * g / 4; el('line', { x1: ml, x2: ml + iw, y1: y, y2: y, stroke: '#e9e4d8' }, s); el('text', { x: ml - 6, y: y + 4, 'text-anchor': 'end' }, s).textContent = money(mx * g / 4, 0); }
+  for (var g = 0; g <= 4; g++) { var y = 8 + ih - ih * g / 4; el('line', { x1: ml, x2: ml + iw, y1: y, y2: y, stroke: '#E3E6EC' }, s); el('text', { x: ml - 6, y: y + 4, 'text-anchor': 'end' }, s).textContent = money(mx * g / 4, 0); }
   months.forEach(function (m, i) {
     var y0 = 8 + ih; bs.forEach(function (b) { var val = v(b, m, 1), h2 = Math.max(0, val) / mx * ih; y0 -= h2; el('rect', { x: ml + i * bw + bw * .18, y: y0, width: bw * .64, height: h2, fill: b.c }, s); });
     el('text', { x: ml + i * bw + bw / 2, y: hh - 6, 'text-anchor': 'middle' }, s).textContent = MNAME[+m.slice(5, 7) - 1];
@@ -587,7 +598,7 @@ function drawKpis(R, cur, prv) {
   document.getElementById('kpis').innerHTML = KDEF.map(function (q, i) {
     return '<button class="kpi" type="button" data-k="' + q.k + '" aria-label="' + q.label + ' details"><div class="top"><span>' + ic(q.icon) + q.label + '</span>' + ic('chev', 's go') + '</div><div class="v">' + q.f(q.g(cur)) + '</div><div class="d">' + delta(q.g(cur), prv && q.g(prv), q.neutral ? null : true) + '<span>' + (R.cmp ? R.cl : (R.id === 'all' ? 'whole period' : 'no earlier data')) + '</span></div><div class="s">' + q.sub(cur, R) + '</div><div class="sp" id="sp' + i + '"></div></button>';
   }).join('');
-  KDEF.forEach(function (q, i) { spark(document.getElementById('sp' + i), daily(q.g), R, q.k === 'spend' ? SPEND_C : '#1f4d3a'); });
+  KDEF.forEach(function (q, i) { spark(document.getElementById('sp' + i), daily(q.g), R, q.k === 'spend' ? SPEND_C : '#2E44E8'); });
 }
 document.getElementById('kpis').addEventListener('click', function (e) { var b = e.target.closest('.kpi'); if (b) openMetric(b.dataset.k); });
 
@@ -629,8 +640,8 @@ function openMetric(k) {
       legend: bs.map(function (b) { return { c: b.c, t: b.name }; }),
       tip: function (d) { return q.label + ' ' + q.f(q.g(dayAll(d))) + bs.map(function (b) { return '\n  ' + b.name + ' ' + q.f(q.g(dayB(d, b.name))); }).join(''); } });
     else dchart(box, { R: R, fmt: k === 'cr' ? function (v) { return pct(v, 1); } : k === 'aov' ? function (v) { return money(v, 0); } : function (v) { return (Math.round(v * 100) / 100) + 'x'; }, ref: (k === 'mer' || k === 'roas') ? 1 : null,
-      lines: [{ c: '#16211b', f: function (d) { return q.g(dayAll(d)); } }].concat(bs.length > 1 ? bs.map(function (b) { return { c: b.c, dash: true, f: function (d) { return q.g(dayB(d, b.name)); } }; }) : []),
-      legend: [{ c: '#16211b', t: bs.length > 1 ? 'All selected brands' : bs[0].name, line: true }].concat(bs.length > 1 ? bs.map(function (b) { return { c: b.c, t: b.name, line: true }; }) : []),
+      lines: [{ c: '#0B1220', f: function (d) { return q.g(dayAll(d)); } }].concat(bs.length > 1 ? bs.map(function (b) { return { c: b.c, dash: true, f: function (d) { return q.g(dayB(d, b.name)); } }; }) : []),
+      legend: [{ c: '#0B1220', t: bs.length > 1 ? 'All selected brands' : bs[0].name, line: true }].concat(bs.length > 1 ? bs.map(function (b) { return { c: b.c, t: b.name, line: true }; }) : []),
       tip: function (d) { return q.label + ' ' + q.f(q.g(dayAll(d))) + (bs.length > 1 ? bs.map(function (b) { return '\n  ' + b.name + ' ' + q.f(q.g(dayB(d, b.name))); }).join('') : ''); } });
     body.querySelectorAll('tr[data-brand]').forEach(function (tr) { tr.addEventListener('click', function () { openBrand(tr.dataset.brand); }); });
   });
@@ -665,8 +676,8 @@ function openCamp(brand, name) {
   h += '<div><h4>Day by day</h4><div class="card twrap"><table><thead><tr><th>Day</th><th class="n">Spend</th><th class="n">Purchases</th><th class="n">ROAS</th></tr></thead><tbody>' + DAYS.slice().reverse().map(function (d) { var r = byDay(d); if (!r || !r.spend) return ''; return '<tr><td' + (inR(d, R.s, R.e) ? ' class="cur"' : '') + '>' + wmd(d) + '</td><td class="n">' + money(r.spend) + '</td><td class="n">' + int(r.purchases) + '</td><td class="n">' + (r.purchases ? xx(r.revenue / r.spend) : '—') + '</td></tr>'; }).join('') + '<tr class="tot"><td>Since Nov 15</td><td class="n">' + money(all.s) + '</td><td class="n">' + int(all.p) + '</td><td class="n">' + (all.s ? xx(all.v / all.s) : 'n/a') + '</td></tr></tbody></table></div></div>';
   openDrawer('camps', esc(name), h, function (body) {
     dchart(body.querySelector('#dch'), { R: R, fmt: function (v) { return money(v, 0); }, right: true, rfmt: function (v) { return (Math.round(v * 10) / 10) + 'x'; },
-      stacks: [{ c: b.c, f: function (d) { var r = byDay(d); return r ? r.spend : 0; } }], lines: [{ c: '#16211b', right: true, f: function (d) { var r = byDay(d); return r && r.spend ? r.revenue / r.spend : null; } }],
-      legend: [{ c: b.c, t: 'Spend (left)' }, { c: '#16211b', t: 'ROAS (right)', line: true }],
+      stacks: [{ c: b.c, f: function (d) { var r = byDay(d); return r ? r.spend : 0; } }], lines: [{ c: '#0B1220', right: true, f: function (d) { var r = byDay(d); return r && r.spend ? r.revenue / r.spend : null; } }],
+      legend: [{ c: b.c, t: 'Spend (left)' }, { c: '#0B1220', t: 'ROAS (right)', line: true }],
       tip: function (d) { var r = byDay(d); return r ? 'Spend ' + money(r.spend) + '\nPurchases ' + int(r.purchases) + '\nROAS ' + (r.spend ? xx(r.revenue / r.spend) : 'n/a') : 'No spend'; } });
   });
 }
@@ -698,7 +709,7 @@ function miniBars(box, b, R) {
   var w = (box.clientWidth - 40) || 300, h = 80, n = DAYS.length, bw = w / n, vals = DAYS.map(function (d) { return dayB(d, b.name).sales; }), mx = nice(Math.max.apply(null, vals.concat([1])));
   var s = el('svg', { width: w, height: h, viewBox: '0 0 ' + w + ' ' + h }, box), i0 = DAYS.indexOf(R.s), i1 = DAYS.indexOf(R.e);
   vals.forEach(function (v, i) { var hh = Math.max(0, v) / mx * (h - 18); el('rect', { x: i * bw + bw * .2, y: h - 16 - hh, width: bw * .6, height: Math.max(hh, v > 0 ? 1.5 : 0), rx: 2, fill: b.c, opacity: (i < i0 || i > i1) ? .3 : 1 }, s); });
-  el('line', { x1: 0, x2: w, y1: h - 16, y2: h - 16, stroke: '#e5e6e1' }, s);
+  el('line', { x1: 0, x2: w, y1: h - 16, y2: h - 16, stroke: '#E3E6EC' }, s);
   el('text', { x: 0, y: h - 2 }, s).textContent = md(DAYS[0]);
   el('text', { x: w, y: h - 2, 'text-anchor': 'end' }, s).textContent = md(DAYS[n - 1]);
 }
@@ -716,7 +727,7 @@ function drawLaunchpad() {
   document.getElementById('lp').innerHTML = BRANDS.map(function (b) {
     var L = LINKS[b.id];
     return '<div class="card"><h3><i style="background:' + b.c + '"></i>' + b.name + '</h3><div class="links">' + a(L.site, 'Storefront') + linkRow(b.id) + a(L.admin + '/products', 'Products') + a(L.admin + '/analytics', 'Shopify analytics') + '</div></div>';
-  }).join('') + '<div class="card"><h3><i style="background:#16211b"></i>Shared</h3><div class="links">' + a('https://business.facebook.com/', 'Meta Business Suite') + a('https://www.facebook.com/ads/library/', 'Meta Ad Library') + a('https://sellercentral.amazon.com/', 'Amazon Seller Central') + a('https://github.com/varun-s20/Carey-Growth', 'Dashboard code') + '</div></div>';
+  }).join('') + '<div class="card"><h3><i style="background:#0B1220"></i>Shared</h3><div class="links">' + a('https://business.facebook.com/', 'Meta Business Suite') + a('https://www.facebook.com/ads/library/', 'Meta Ad Library') + a('https://sellercentral.amazon.com/', 'Amazon Seller Central') + a('https://github.com/varun-s20/Carey-Growth', 'Dashboard code') + '</div></div>';
 }
 
 /* ---------- render ---------- */
