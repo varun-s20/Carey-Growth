@@ -102,6 +102,6 @@ idx = os.path.join(out, 'index.html')
 if os.path.exists(idx):
     v = time.strftime('%Y%m%d%H%M')
     h = open(idx).read()
-    h = re.sub(r'src="(data|app)\.js(\?v=\w+)?"', lambda m: 'src="%s.js?v=%s"' % (m.group(1), v), h)
+    h = re.sub(r'src="(data|app|icons)\.js(\?v=\w+)?"', lambda m: 'src="%s.js?v=%s"' % (m.group(1), v), h)
     open(idx, 'w').write(h)
 print('data.js:', len(data['meta']), 'meta,', len(data['store']), 'store,', len(data['ads']), 'ads,', len(data['creative']), 'creative,', len(data['ops']), 'ops,', len(tmap), 'thumbs')

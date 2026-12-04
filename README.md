@@ -4,7 +4,7 @@ Public dashboard of store sales and Meta ad performance for PhoneLock Pro, Essen
 Live site: https://varun-s20.github.io/Carey-Growth/ (served from the `gh-pages` branch).
 
 Static site, no build step for the page itself: `index.html`, `app.js` (all logic and charts, plain SVG), `data.js` (the numbers), `img/` (ad frames).
-Sections: overview KPIs, what stands out, daily report, brand cards, trends, ad creatives (verdicts and a detail view per ad), campaigns, products and stock, orders and shipping, traffic, monthly history, launchpad.
+Pages (tabs on desktop, bottom bar on phones): Overview (KPIs, what stands out, daily report, trends), Brands, Ads, Campaigns, Stock, Orders, Traffic, History, Links. Every KPI, brand, ad and campaign opens a detail panel on the right. Icons: Lucide (ISC) in `icons.js`.
 Data starts on **Nov 15, 2026**. Amazon Ads is not tracked (no Amazon ads run). Google Ads has no spend and is not tracked.
 
 ## Files
