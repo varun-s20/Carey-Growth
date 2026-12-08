@@ -1,6 +1,6 @@
-PRODUCTS=Phone Lock Pro - Retractable Anti-Theft Phone Holder with Belt Clip|73|2217.35|71
-PACE14=Phone Lock Pro - Retractable Anti-Theft Phone Holder with Belt Clip|73
-STOCK=Phone Lock Pro - Retractable Anti-Theft Phone Holder with Belt Clip|754
-TRAFFIC=social|594|59;;direct|280|8;;search|89|3;;unknown|4|0
-MONTHS=2026-01|0|0|0;;2026-02|0|0|0;;2026-03|33|2|2;;2026-04|286.15|11|9;;2026-05|121.96|6|6;;2026-06|0|2|0;;2026-07|37.99|3|1;;2026-08|377.9|10|9;;2026-09|641.82|17|15;;2026-10|442.89|10|10;;2026-11|975.49|31|31;;2026-12|1276.84|41|39
-ORDERS=17|2026-12-06T20:34:13Z|#1170|29.99|2026-12-05T00:53:17Z
+PRODUCTS=Phone Lock Pro - Retractable Anti-Theft Phone Holder with Belt Clip|75|2287.33|73
+PACE14=Phone Lock Pro - Retractable Anti-Theft Phone Holder with Belt Clip|75
+STOCK=Phone Lock Pro - Retractable Anti-Theft Phone Holder with Belt Clip|735
+TRAFFIC=social|609|61;;direct|298|8;;search|96|3;;unknown|4|0
+MONTHS=2026-01|0|0|0;;2026-02|0|0|0;;2026-03|33|2|2;;2026-04|286.15|11|9;;2026-05|121.96|6|6;;2026-06|0|2|0;;2026-07|37.99|3|1;;2026-08|377.9|10|9;;2026-09|641.82|17|15;;2026-10|442.89|10|10;;2026-11|975.49|31|31;;2026-12|1346.82|43|42
+ORDERS=0|2026-12-07T02:10:20Z|#1172|39.99|
