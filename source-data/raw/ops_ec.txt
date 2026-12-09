@@ -1,6 +1,6 @@
-PRODUCTS=Essential Cooler Elite|20|3360|20;;Essential Cooler Classic - Lockable Mini Fridge for Cosmetics, Skincare, Wellness, Medicine & Everyday Essentials - Precision Touch Temperature Control|0|10|1
-PACE14=Essential Cooler Elite|20
-STOCK=Essential Cooler Pro – Lockable Mini Fridge with Precision Temperature & Humidity Control|3;;Essential Cooler Elite|0;;Essential Cooler Classic - Lockable Mini Fridge for Cosmetics, Skincare, Wellness, Medicine & Everyday Essentials - Precision Touch Temperature Control|0
-TRAFFIC=direct|1287|7;;social|887|12;;search|160|2;;unknown|9|1;;email|3|0
-MONTHS=2026-01|12821.64|79|79;;2026-02|5504.48|36|35;;2026-03|6294.18|34|32;;2026-04|2649.77|21|21;;2026-05|3072.04|20|20;;2026-06|4544.10|26|26;;2026-07|16874.80|100|94;;2026-08|27899.09|202|188;;2026-09|5345.64|61|55;;2026-10|5181.99|46|40;;2026-11|2534.98|19|19;;2026-12|1650.00|11|11
-ORDERS=21|2026-12-03T15:23|#2101|169.00|2026-11-26T08:57
+PRODUCTS=Essential Cooler Elite|40|6690|38;;Essential Cooler Classic - Lockable Mini Fridge for Cosmetics, Skincare, Wellness, Medicine & Everyday Essentials - Precision Touch Temperature Control|0|10|1
+PACE14=Essential Cooler Elite|40;;Essential Cooler Classic - Lockable Mini Fridge for Cosmetics, Skincare, Wellness, Medicine & Everyday Essentials - Precision Touch Temperature Control|0
+STOCK=Elite Lockable Mini Fridge for Skincare & Medication - 10L|150;;Essential Cooler Pro – Lockable Mini Fridge with Precision Temperature & Humidity Control|3;;Essential Cooler Classic - Lockable Mini Fridge for Cosmetics, Skincare, Wellness, Medicine & Everyday Essentials - Precision Touch Temperature Control|0;;Essential Cooler Elite|-37
+TRAFFIC=direct|1541|15;;social|1186|17;;search|288|6;;unknown|7|0;;email|4|0
+MONTHS=2026-01|12821.64|79|79;;2026-02|5504.48|36|35;;2026-03|6294.18|34|32;;2026-04|2649.77|21|21;;2026-05|3072.04|20|20;;2026-06|4544.10|26|26;;2026-07|16874.80|100|94;;2026-08|27899.09|202|188;;2026-09|5345.64|61|55;;2026-10|5181.99|46|40;;2026-11|2534.98|19|19;;2026-12|5039.98|29|27
+ORDERS=4|2026-12-09T13:44|#2119|169.00|2026-12-02T12:10
